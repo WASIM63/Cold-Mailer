@@ -1,4 +1,4 @@
-import { initDB, getAnalytics } from '@/lib/db';
+import { initDB, getAnalytics, sanitizeDbError } from '@/lib/db';
 import { verifyAuth } from '@/lib/auth';
 import { NextResponse } from 'next/server';
 
@@ -19,6 +19,6 @@ export async function GET(req) {
     const data = await getAnalytics(user.id, { page, limit, search, status });
     return NextResponse.json({ ok: true, ...data });
   } catch (err) {
-    return NextResponse.json({ ok: false, error: err.message }, { status: 500 });
+    return NextResponse.json({ ok: false, error: sanitizeDbError(err) }, { status: 500 });
   }
 }

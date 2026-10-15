@@ -1,4 +1,4 @@
-import { initDB, getConfig, getSentEmails, logEmail } from '@/lib/db';
+import { initDB, getConfig, getSentEmails, logEmail, sanitizeDbError } from '@/lib/db';
 import { verifyAuth } from '@/lib/auth';
 import { sendEmail, renderTemplate, extractPlaceholders } from '@/lib/mailer';
 import { randomUUID } from 'crypto';
@@ -223,7 +223,7 @@ export async function POST(req) {
         });
       } catch (err) {
         controller.enqueue(
-          encoder.encode(`data: ${JSON.stringify({ type: 'error', message: err.message })}\n\n`)
+          encoder.encode(`data: ${JSON.stringify({ type: 'error', message: sanitizeDbError(err) })}\n\n`)
         );
       } finally {
         controller.close();

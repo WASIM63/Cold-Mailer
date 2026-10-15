@@ -1,4 +1,4 @@
-import { initDB, resetSentStatus } from '@/lib/db';
+import { initDB, resetSentStatus, sanitizeDbError } from '@/lib/db';
 import { verifyAuth } from '@/lib/auth';
 import { NextResponse } from 'next/server';
 
@@ -13,6 +13,6 @@ export async function POST(req) {
     await resetSentStatus(user.id);
     return NextResponse.json({ ok: true, message: 'All sent records cleared for your account. You can now re-send to everyone.' });
   } catch (err) {
-    return NextResponse.json({ ok: false, error: err.message }, { status: 500 });
+    return NextResponse.json({ ok: false, error: sanitizeDbError(err) }, { status: 500 });
   }
 }

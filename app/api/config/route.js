@@ -1,4 +1,4 @@
-import { initDB, getAllConfig, setConfig } from '@/lib/db';
+import { initDB, getAllConfig, setConfig, sanitizeDbError } from '@/lib/db';
 import { verifyAuth } from '@/lib/auth';
 import { NextResponse } from 'next/server';
 
@@ -16,7 +16,7 @@ export async function GET(req) {
     delete config.smtpPass;
     return NextResponse.json({ ok: true, config, user: { id: user.id, email: user.email } });
   } catch (err) {
-    return NextResponse.json({ ok: false, error: err.message }, { status: 500 });
+    return NextResponse.json({ ok: false, error: sanitizeDbError(err) }, { status: 500 });
   }
 }
 
@@ -39,6 +39,6 @@ export async function POST(req) {
     }
     return NextResponse.json({ ok: true });
   } catch (err) {
-    return NextResponse.json({ ok: false, error: err.message }, { status: 500 });
+    return NextResponse.json({ ok: false, error: sanitizeDbError(err) }, { status: 500 });
   }
 }
