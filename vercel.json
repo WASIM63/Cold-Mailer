@@ -1,0 +1,7 @@
+{
+  "functions": {
+    "app/api/send-emails/route.js": {
+      "maxDuration": 300
+    }
+  }
+}
