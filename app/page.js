@@ -532,7 +532,7 @@ function SettingsTab({ user, authFetch, onOpenAuth, onNavigate, showToast }) {
               className="inline-flex items-center gap-2 text-sm font-medium text-cyan-400 hover:text-cyan-300 transition-colors"
             >
               Get your Google App Password
-              <ExternalLink className="h-3.5 w-3.5" />
+              <span aria-hidden="true">↗</span>
             </a>  
             <Input
               id="senderName"
