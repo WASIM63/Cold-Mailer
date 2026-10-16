@@ -529,7 +529,7 @@ function SettingsTab({ user, authFetch, onOpenAuth, onNavigate, showToast }) {
               href="https://myaccount.google.com/apppasswords"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-sm font-medium text-cyan-400 hover:text-cyan-300 transition-colors"
+              className="inline-flex items-center mb-2 text-sm font-medium text-cyan-400 hover:text-cyan-300 transition-colors"
             >
               Get your Google App Password
               <span aria-hidden="true">↗</span>
